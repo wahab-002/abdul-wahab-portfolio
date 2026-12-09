@@ -14,9 +14,9 @@ export const jade: Palette = { from: '#041612', via: '#0d5c45', to: '#060a08', a
 export const profile = {
   fullName: 'Abdul Wahab',
   displayName: 'Abdul Wahab',
-  firstName: 'ABDUL',
+  firstName: 'ABDUL WAHAB',
   seriesTag: 'THE SERIES',
-  originalLabel: 'A WAHAB ORIGINAL',
+  originalLabel: 'AN A SERIES ORIGINAL',
   role: 'Freelance Developer',
   tagline: ['AI Chatbots', 'Web Design', 'Forex Automation'],
   intro:
@@ -155,9 +155,89 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'office-elegance',
+    title: 'Online Store',
+    subtitle: 'Office Elegance',
+    year: '2026',
+    genre: 'Web • E‑commerce • Office Furniture',
+    logline:
+      'Full online store for Office Elegance — an established office furniture business since 1996, now selling chairs, desks, and workspaces on the web.',
+    problem:
+      'A long-running furniture business (est. 1996) had strong trade reputation but no online presence — buyers couldn’t browse the range or enquire online.',
+    solution:
+      'Built a complete online storefront: product catalogue, search and categories, configurable options, WhatsApp ordering, and admin tools so the team can keep the shop live and up to date.',
+    stack: ['Next.js', 'Supabase', 'Tailwind', 'Vercel'],
+    build: [
+      'Gave a 1996-era office furniture business its first full online storefront.',
+      'Built product browsing with search, categories, and configurable variants for chairs, desks, and office setups.',
+      'Wired WhatsApp enquire/order flows and admin tooling so the catalogue stays current after launch.',
+    ],
+    features: [
+      'Complete office furniture storefront',
+      'Product search & category browsing',
+      'Variant / option configurator',
+      'WhatsApp enquire & order path',
+      'Admin catalogue management',
+    ],
+    metrics: [
+      { value: '1996', label: 'business established' },
+      { value: '1st', label: 'online presence built' },
+      { value: 'CFG', label: 'variant configurator' },
+      { value: 'LIVE', label: 'elegence-site.vercel.app' },
+    ],
+    liveUrl: 'https://elegence-site.vercel.app',
+    videos: [
+      { id: 'oe-demo-1', title: 'Storefront walkthrough', status: 'coming_soon' },
+      { id: 'oe-demo-2', title: 'Product & variant browsing', status: 'coming_soon' },
+      { id: 'oe-demo-3', title: 'WhatsApp order flow', status: 'coming_soon' },
+    ],
+    palette: amber,
+    motif: 'tenants',
+  },
+  {
+    id: 'sofa-hub-website',
+    title: 'E-com Website',
+    subtitle: 'The Sofa Hub',
+    year: '2026',
+    genre: 'Web • E‑commerce • Retail',
+    logline:
+      'Live storefront for The Sofa Hub — quality UK sofas with clear collections, colour options, and WhatsApp ordering.',
+    problem:
+      'The shop needed a fast, mobile-ready website that shows sofas clearly and makes it easy to order without a complicated checkout.',
+    solution:
+      'A Next.js storefront with collections, colour previews, honest pricing, and Order on WhatsApp — plus free UK delivery and cash-on-delivery messaging baked into the journey.',
+    stack: ['Next.js', 'Vercel', 'WhatsApp CTA'],
+    build: [
+      'Shipped the full thesofahub.co.uk storefront for browsing sofas by collection and style.',
+      'Built product presentation with colour swatches so shoppers can preview options before messaging.',
+      'Wired Order on WhatsApp as the primary conversion path — talk to a real person, no deposit required.',
+    ],
+    features: [
+      '12 collections / shop-by-design browsing',
+      'Colour swatch previews on products',
+      'Order on WhatsApp',
+      'Free UK delivery & cash-on-delivery messaging',
+      'Mobile-first storefront',
+    ],
+    metrics: [
+      { value: '12', label: 'collections to browse' },
+      { value: '10', label: 'colour options shown' },
+      { value: 'WA', label: 'order on WhatsApp' },
+      { value: 'UK', label: 'live at thesofahub.co.uk' },
+    ],
+    liveUrl: 'https://thesofahub.co.uk',
+    videos: [
+      { id: 'site-demo-1', title: 'Storefront walkthrough', status: 'coming_soon' },
+      { id: 'site-demo-2', title: 'Collections & colour swatches', status: 'coming_soon' },
+      { id: 'site-demo-3', title: 'WhatsApp order flow', status: 'coming_soon' },
+    ],
+    palette: crimson,
+    motif: 'flow',
+  },
+  {
     id: 'sofa-hub-chatbot',
-    title: 'The Sofa Hub',
-    subtitle: 'Virtual Assistance',
+    title: 'AI Virtual Assistant',
+    subtitle: 'The Sofa Hub',
     year: '2026',
     genre: 'AI • Chatbots • Retail',
     logline: 'Virtual assistance for The Sofa Hub — answers from the shop’s own data, never invents prices, and hands off to a human when needed.',
@@ -191,6 +271,46 @@ export const projects: Project[] = [
     palette: violet,
     motif: 'shield',
   },
+  {
+    id: 'test-and-discover',
+    title: 'Quiz Platform',
+    subtitle: 'Test & Discover',
+    year: '2026',
+    genre: 'Web • Product • Self‑discovery',
+    logline:
+      'My own product — a growing library of original quizzes for curiosity and self-reflection, with instant results and no signup.',
+    problem:
+      'Most quiz sites feel scrapy, gated, or privacy-heavy. I wanted a clean place to publish original tests people can take and understand immediately.',
+    solution:
+      'Built testanddiscover.com as a privacy-conscious quiz platform: original questions and scoring, instant in-browser results, readable profiles, and no account wall.',
+    stack: ['Next.js', 'TypeScript', 'Vercel'],
+    build: [
+      'Shipped a public quiz library with named result profiles and transparent score breakdowns.',
+      'Kept scoring client-side so answers are not saved and no account is required.',
+      'Organised tests by category (personality, career, self-discovery) so people can browse by intent.',
+    ],
+    features: [
+      '18+ original live tests',
+      'Instant in-browser results',
+      'No account / answers not saved',
+      'Category browsing',
+      'Readable named result profiles',
+    ],
+    metrics: [
+      { value: '18+', label: 'live tests published' },
+      { value: '0', label: 'signup required' },
+      { value: 'PRIV', label: 'answers stay in-browser' },
+      { value: 'LIVE', label: 'testanddiscover.com' },
+    ],
+    liveUrl: 'https://testanddiscover.com/',
+    videos: [
+      { id: 'td-demo-1', title: 'Browse & pick a test', status: 'coming_soon' },
+      { id: 'td-demo-2', title: 'Taking a quiz', status: 'coming_soon' },
+      { id: 'td-demo-3', title: 'Reading a result profile', status: 'coming_soon' },
+    ],
+    palette: ocean,
+    motif: 'flow',
+  },
 ];
 
 export type ProcessStep = { n: string; title: string; detail: string };
@@ -208,7 +328,7 @@ export const homeOrder: SectionId[] = ['services', 'originals', 'products', 'abo
 
 export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
   services: { nav: 'Services', card: 'Services', meta: `${services.length} packages`, palette: crimson },
-  originals: { nav: 'Work', card: 'Selected Work', meta: `${projects.length} titles`, palette: violet },
+  originals: { nav: 'Projects', card: 'Selected Projects', meta: `${projects.length} titles`, palette: violet },
   products: { nav: 'Products', card: 'Products', meta: 'Coming soon', palette: ocean },
   about: { nav: 'About', card: 'About', meta: 'Who I am', palette: amber },
   process: { nav: 'Process', card: 'How I Work', meta: `${processSteps.length} steps`, palette: jade },
@@ -218,7 +338,7 @@ export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: s
 
 export type ProfileId = 'abdul';
 export const viewerProfiles: { id: ProfileId; name: string; blurb: string; color: string; order: SectionId[] }[] = [
-  { id: 'abdul', name: 'Abdul', blurb: 'Full site', color: '#e5132b', order: homeOrder },
+  { id: 'abdul', name: 'Abdul Wahab', blurb: 'Full site', color: '#e5132b', order: homeOrder },
 ];
 
 export const education = [{ school: '—', place: '—', degree: '—', period: '—', score: '—' }];

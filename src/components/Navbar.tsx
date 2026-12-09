@@ -16,6 +16,8 @@ export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const onHome = location.pathname === '/';
+  const onProducts = location.pathname === '/products';
+  const onProjects = location.pathname === '/projects';
   const order: SectionId[] = homeOrder;
 
   useMotionValueEvent(scrollY, 'change', (y) => {
@@ -26,7 +28,7 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!onHome) {
-      setActive('products-page');
+      setActive(onProducts ? 'products' : onProjects ? 'originals' : 'top');
       return;
     }
     const ids = ['top', ...order];
@@ -41,7 +43,7 @@ export default function Navbar() {
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, [order, onHome]);
+  }, [order, onHome, onProducts, onProjects]);
 
   const goSection = (id: string) => {
     setMobileNav(false);
@@ -75,10 +77,23 @@ export default function Navbar() {
                 <Link
                   key={id}
                   to="/products"
-                  className={`relative text-[13px] font-medium transition ${!onHome ? 'text-bone' : active === id ? 'text-bone' : 'text-mist hover:text-bone'}`}
+                  className={`relative text-[13px] font-medium transition ${onProducts || (onHome && active === id) ? 'text-bone' : 'text-mist hover:text-bone'}`}
                 >
                   {sectionMeta[id].nav}
-                  {!onHome && <motion.span layoutId="nav-underline" className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded bg-crimson" />}
+                  {(onProducts || (onHome && active === id)) && (
+                    <motion.span layoutId="nav-underline" className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded bg-crimson" />
+                  )}
+                </Link>
+              ) : id === 'originals' ? (
+                <Link
+                  key={id}
+                  to="/projects"
+                  className={`relative text-[13px] font-medium transition ${onProjects || (onHome && active === id) ? 'text-bone' : 'text-mist hover:text-bone'}`}
+                >
+                  {sectionMeta[id].nav}
+                  {(onProjects || (onHome && active === id)) && (
+                    <motion.span layoutId="nav-underline" className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded bg-crimson" />
+                  )}
                 </Link>
               ) : (
                 <NavLink key={id} label={sectionMeta[id].nav} active={onHome && active === id} onClick={() => goSection(id)} />
@@ -125,7 +140,9 @@ export default function Navbar() {
               ...order.map((id) =>
                 id === 'products'
                   ? { id, label: sectionMeta[id].nav, action: () => { setMobileNav(false); navigate('/products'); } }
-                  : { id, label: sectionMeta[id].nav, action: () => goSection(id) },
+                  : id === 'originals'
+                    ? { id, label: sectionMeta[id].nav, action: () => { setMobileNav(false); navigate('/projects'); } }
+                    : { id, label: sectionMeta[id].nav, action: () => goSection(id) },
               ),
               { id: 'contact', label: 'WhatsApp', action: () => { setMobileNav(false); window.open(profile.whatsapp, '_blank'); } },
             ].map((l, i) => (
@@ -137,7 +154,9 @@ export default function Navbar() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.05 * i }}
                 className={`block w-full py-3 text-left font-display text-3xl tracking-wide ${
-                  (onHome && active === l.id) || (!onHome && l.id === 'products') ? 'text-crimson-2' : 'text-bone'
+                  (onHome && active === l.id) || (onProducts && l.id === 'products') || (onProjects && l.id === 'originals')
+                    ? 'text-crimson-2'
+                    : 'text-bone'
                 }`}
               >
                 {l.label}

@@ -4,6 +4,7 @@ import { products, profile } from '../data/portfolio';
 import Navbar from '../components/Navbar';
 import { EASE, Magnetic, Particles } from '../components/fx';
 import { PosterBackdrop, SeriesMark } from '../components/Poster';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 
 export default function ProductsPage() {
   return (
@@ -40,14 +41,15 @@ export default function ProductsPage() {
                 <h2 className="mt-6 font-display text-4xl tracking-wide text-bone sm:text-5xl">{p.title}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-bone/80">{p.logline}</p>
                 <div className="mt-auto pt-10">
-                  <Magnetic>
+                  <Magnetic className="w-full">
                     <a
                       href={`${profile.whatsapp}?text=${encodeURIComponent(`Hi Abdul — notify me when ${p.title} launches`)}`}
                       target="_blank"
                       rel="noreferrer"
                       data-cursor="play"
-                      className="inline-flex min-h-11 items-center rounded-md bg-bone px-5 text-sm font-bold text-ink transition hover:bg-white"
+                      className="flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-bone px-5 text-sm font-bold text-ink transition hover:bg-white"
                     >
+                      <WhatsAppIcon className="h-5 w-5 shrink-0" />
                       Enquire on WhatsApp
                     </a>
                   </Magnetic>
@@ -67,9 +69,10 @@ export default function ProductsPage() {
               target="_blank"
               rel="noreferrer"
               data-cursor="play"
-              className="inline-flex min-h-11 items-center rounded-full bg-crimson px-6 text-sm font-bold tracking-[0.12em] text-white shadow-[0_0_40px_rgba(229,19,43,0.4)] hover:bg-crimson-2"
+              className="flex min-h-11 items-center gap-2 rounded-md bg-bone px-5 text-sm font-bold text-ink transition hover:bg-white"
             >
-              WHATSAPP
+              <WhatsAppIcon className="h-5 w-5 shrink-0" />
+              WhatsApp
             </a>
           </Magnetic>
         </div>

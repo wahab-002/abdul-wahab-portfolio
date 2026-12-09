@@ -66,7 +66,7 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
             </button>
             <div className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-10">
               <motion.p className="mb-2 flex items-center gap-2 text-[11px] font-bold tracking-[0.34em] text-bone/80" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-                <span className="font-display text-xl tracking-normal text-crimson-2">S</span> ORIGINAL
+                <span className="font-display text-xl tracking-normal text-crimson-2">A</span> ORIGINAL
               </motion.p>
               <motion.h2
                 id={`title-${project.id}-modal`}
@@ -76,7 +76,9 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
               >
                 {project.title}
               </motion.h2>
-              {project.subtitle && <p className="mt-2 text-sm font-medium tracking-[0.12em] text-mist">{project.subtitle}</p>}
+              {project.subtitle && (
+                <p className="mt-2 text-base font-semibold tracking-[0.2em] text-crimson-2 sm:text-lg">{project.subtitle}</p>
+              )}
             </div>
           </div>
 
@@ -238,6 +240,7 @@ export default function ProjectModal({ project, onClose, onSwitch }: { project: 
                       <div className="absolute inset-x-0 bottom-0 p-4">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-mist">{p.genre}</p>
                         <p className="font-display text-3xl leading-none tracking-wide text-bone">{p.title}</p>
+                        {p.subtitle && <p className="mt-1 text-xs font-semibold tracking-[0.16em] text-crimson-2">{p.subtitle}</p>}
                       </div>
                     </button>
                   ))}

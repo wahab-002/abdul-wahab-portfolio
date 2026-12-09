@@ -15,6 +15,7 @@ import About from './components/About';
 import Process from './components/Process';
 import FinalCTA from './components/FinalCTA';
 import ProductsPage from './pages/ProductsPage';
+import ProjectsPage from './pages/ProjectsPage';
 import { EASE } from './components/fx';
 
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
@@ -47,6 +48,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomeSeries />} />
         <Route path="/products" element={<ProductsPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </SmoothScrollProvider>

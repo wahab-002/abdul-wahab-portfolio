@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { profile, services } from '../data/portfolio';
 import { EASE, Magnetic, SectionHeading, Tilt } from './fx';
 import { PosterBackdrop } from './Poster';
+import WhatsAppIcon from './WhatsAppIcon';
 
 export default function Services() {
   return (
@@ -35,14 +36,15 @@ export default function Services() {
                     ))}
                   </ul>
                   <div className="mt-auto pt-8">
-                    <Magnetic>
+                    <Magnetic className="w-full">
                       <a
                         href={`${profile.whatsapp}?text=${encodeURIComponent(`Hi Abdul — I'm interested in ${s.title}`)}`}
                         target="_blank"
                         rel="noreferrer"
                         data-cursor="play"
-                        className="inline-flex min-h-11 items-center justify-center rounded-md bg-bone px-5 text-sm font-bold text-ink transition hover:bg-white"
+                        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-bone px-5 text-sm font-bold text-ink transition hover:bg-white"
                       >
+                        <WhatsAppIcon className="h-5 w-5 shrink-0" />
                         {s.ctaLabel}
                       </a>
                     </Magnetic>

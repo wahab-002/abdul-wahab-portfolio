@@ -8,7 +8,7 @@ import { EASE, RevealText } from './fx';
 import { PosterBackdrop } from './Poster';
 import { RailButtons } from './Rail';
 
-const GLYPHS: Record<SectionId, string> = { services: '◆', originals: '3', products: '▣', about: 'S', process: '→' };
+const GLYPHS: Record<SectionId, string> = { services: '◆', originals: '3', products: '▣', about: 'A', process: '→' };
 
 export default function ContinueWatching({ order }: { order: SectionId[] }) {
   const progress = useWatchProgress();

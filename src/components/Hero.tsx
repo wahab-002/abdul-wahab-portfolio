@@ -5,6 +5,7 @@ import { useFinePointer } from '../hooks/useMedia';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
 import { SeriesMark } from './Poster';
+import WhatsAppIcon from './WhatsAppIcon';
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } } };
 const item = {
@@ -28,33 +29,33 @@ export default function Hero() {
   const my = useMotionValue(0);
   const px = useSpring(mx, { stiffness: 60, damping: 18 });
   const py = useSpring(my, { stiffness: 60, damping: 18 });
-  const imgRotY = useTransform(px, [-1, 1], [-4, 4]);
-  const imgRotX = useTransform(py, [-1, 1], [3, -3]);
-  const imgShiftX = useTransform(px, [-1, 1], [-10, 10]);
-  const chipX = useTransform(px, [-1, 1], [18, -18]);
-  const chipY = useTransform(py, [-1, 1], [12, -12]);
-  const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
+  const imgRotY = useTransform(px, [-1, 1], fine ? [-4, 4] : [0, 0]);
+  const imgRotX = useTransform(py, [-1, 1], fine ? [3, -3] : [0, 0]);
+  const imgShiftX = useTransform(px, [-1, 1], fine ? [-10, 10] : [0, 0]);
+  const chipX = useTransform(px, [-1, 1], fine ? [18, -18] : [0, 0]);
+  const chipY = useTransform(py, [-1, 1], fine ? [12, -12] : [0, 0]);
+  const glowX = useTransform(px, [-1, 1], fine ? ['-6%', '6%'] : ['0%', '0%']);
 
   const meta = [`${services.length} Services`, `${projects.length} Projects`, 'WhatsApp hire'];
 
   const floating = [
-    { text: 'AI Chatbots', sub: 'Custom builds', pos: 'left-[2%] top-[30%]', depth: 1 },
-    { text: 'Website Design', sub: 'Client sites', pos: 'right-[0%] top-[18%]', depth: -1 },
-    { text: 'Forex Bots', sub: 'MT5 + risk rules', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
+    { text: 'AI Chatbots', sub: 'Custom builds', pos: 'left-[3%] top-[16%] sm:left-[2%] sm:top-[30%]', depth: 1 },
+    { text: 'Website Design', sub: 'Client sites', pos: 'right-[3%] top-[10%] sm:right-[0%] sm:top-[18%]', depth: -1 },
+    { text: 'Forex Bots', sub: 'MT5 + risk rules', pos: 'left-[5%] top-[38%] sm:left-auto sm:right-[4%] sm:bottom-[24%] sm:top-auto', depth: 0.6 },
   ];
 
   return (
     <section
       id="top"
       ref={ref}
-      className="relative min-h-[100svh] overflow-hidden"
+      className="relative min-h-[100svh] max-w-[100vw] overflow-x-clip overflow-y-hidden"
       onPointerMove={(e) => {
         if (!fine) return;
         mx.set((e.clientX / window.innerWidth) * 2 - 1);
         my.set((e.clientY / window.innerHeight) * 2 - 1);
       }}
     >
-      <motion.div aria-hidden className="absolute inset-0" style={{ x: glowX }}>
+      <motion.div aria-hidden className="absolute inset-0 overflow-hidden" style={{ x: glowX }}>
         <div className="absolute right-[-10%] top-[-10%] h-[90vh] w-[80vw] rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.38),rgba(229,19,43,0.08)_55%,transparent)] blur-2xl lg:right-[-4%] lg:w-[60vw]" />
         <div className="absolute bottom-[-20%] left-[-10%] h-[70vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(90,20,120,0.25),transparent)] blur-2xl" />
       </motion.div>
@@ -66,27 +67,27 @@ export default function Hero() {
       </div>
 
       <motion.div
-        className="absolute inset-x-0 top-12 z-[2] flex h-[64svh] items-end justify-center sm:h-[70svh] lg:bottom-0 lg:left-auto lg:right-[3vw] lg:top-20 lg:h-auto lg:w-[54vw] xl:right-[6vw] xl:w-[48vw]"
+        className="absolute inset-x-0 top-12 z-[2] mx-auto flex h-[58svh] max-w-[100vw] items-end justify-center overflow-visible sm:h-[70svh] lg:bottom-0 lg:left-auto lg:right-[3vw] lg:top-20 lg:mx-0 lg:h-auto lg:w-[54vw] xl:right-[6vw] xl:w-[48vw]"
         style={{ y: imgY, scale: imgScale, opacity: fade }}
       >
         <motion.div
-          className="relative h-full w-full lg:h-[86vh]"
-          style={{ rotateY: imgRotY, rotateX: imgRotX, x: imgShiftX, transformPerspective: 1200 }}
+          className="relative h-full w-full max-w-[100vw] lg:h-[86vh]"
+          style={fine ? { rotateY: imgRotY, rotateX: imgRotX, x: imgShiftX, transformPerspective: 1200 } : undefined}
           initial={{ clipPath: 'inset(100% -30% -10% -30%)', opacity: 0 }}
           animate={{ clipPath: 'inset(-30% -30% -10% -30%)', opacity: 1 }}
           transition={{ duration: 1.6, ease: EASE, delay: 0.1 }}
         >
-          <div aria-hidden className="absolute bottom-[8%] left-1/2 h-[78%] w-[78%] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_120px_rgba(229,19,43,0.35),inset_0_0_80px_rgba(229,19,43,0.18)]" />
+          <div aria-hidden className="absolute bottom-[8%] left-1/2 h-[78%] w-[min(78%,340px)] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_120px_rgba(229,19,43,0.35),inset_0_0_80px_rgba(229,19,43,0.18)] sm:w-[78%]" />
           <img
             src={profile.portrait.src}
             srcSet={profile.portrait.srcSet}
-            sizes="(max-width: 1024px) 100vw, 54vw"
+            sizes="(max-width: 1024px) 85vw, 54vw"
             alt={profile.portrait.alt}
-            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
+            className="absolute bottom-0 left-1/2 h-full w-auto max-w-[min(88vw,420px)] -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)] sm:max-w-none lg:max-w-none"
           />
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_30%,rgba(255,61,90,0.16),transparent_70%)] mix-blend-screen" />
           {floating.map((f, i) => (
-            <FloatChip key={f.text} {...f} index={i} mx={chipX} my={chipY} />
+            <FloatChip key={f.text} {...f} index={i} mx={chipX} my={chipY} fine={fine} />
           ))}
         </motion.div>
       </motion.div>
@@ -96,7 +97,7 @@ export default function Hero() {
       <div aria-hidden className="absolute inset-x-0 bottom-0 z-[3] h-48 bg-gradient-to-t from-ink to-transparent" />
 
       <motion.div
-        className="gutter relative z-[4] flex min-h-[100svh] flex-col justify-end pb-16 pt-[54svh] sm:pb-20 lg:max-w-[52vw] lg:justify-center lg:pb-0 lg:pt-24"
+        className="gutter relative z-[4] flex min-h-[100svh] max-w-[100vw] flex-col justify-end pb-16 pt-[54svh] sm:pb-20 lg:max-w-[52vw] lg:justify-center lg:pb-0 lg:pt-24"
         style={{ y: textY, opacity: fade }}
         variants={container}
         initial="hidden"
@@ -105,7 +106,7 @@ export default function Hero() {
         <motion.div variants={item} className="mb-3 text-lg">
           <SeriesMark />
         </motion.div>
-        <motion.h1 variants={item} className="font-display leading-[0.82] tracking-[0.02em] text-bone" style={{ fontSize: 'clamp(4rem, 12vw, 11rem)' }}>
+        <motion.h1 variants={item} className="font-display leading-[0.88] tracking-[0.02em] text-bone" style={{ fontSize: 'clamp(2.6rem, 8.5vw, 7.5rem)' }}>
           <span className="shimmer-text">{profile.firstName}</span>
         </motion.h1>
         <motion.p variants={item} className="mt-1 font-sans text-sm font-bold tracking-[0.62em] text-crimson-2 sm:text-base">
@@ -139,7 +140,7 @@ export default function Hero() {
               data-cursor="play"
               className="flex min-h-12 items-center gap-3 rounded-md bg-bone px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-white sm:px-8"
             >
-              <span className="text-lg">▶</span> WhatsApp
+              <WhatsAppIcon className="h-5 w-5 shrink-0" /> WhatsApp
             </a>
           </Magnetic>
           <Magnetic>
@@ -154,7 +155,7 @@ export default function Hero() {
           <button
             type="button"
             onClick={() => scrollTo('#originals')}
-            aria-label="Selected work"
+            aria-label="Selected projects"
             className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-lg text-bone transition hover:border-bone hover:bg-white/10"
           >
             ⓘ
@@ -169,20 +170,38 @@ export default function Hero() {
 
 type MV = ReturnType<typeof useTransform<number, number>>;
 
-function FloatChip({ text, sub, pos, depth, index, mx, my }: { text: string; sub: string; pos: string; depth: number; index: number; mx: MV; my: MV }) {
-  const x = useTransform(mx, (n: number) => n * depth);
-  const y = useTransform(my, (n: number) => n * depth);
+function FloatChip({
+  text,
+  sub,
+  pos,
+  depth,
+  index,
+  mx,
+  my,
+  fine,
+}: {
+  text: string;
+  sub: string;
+  pos: string;
+  depth: number;
+  index: number;
+  mx: MV;
+  my: MV;
+  fine: boolean;
+}) {
+  const x = useTransform(mx, (n: number) => (fine ? n * depth : 0));
+  const y = useTransform(my, (n: number) => (fine ? n * depth : 0));
   return (
     <motion.div
-      className={`glass absolute hidden rounded-xl px-4 py-2.5 md:block ${pos}`}
+      className={`glass pointer-events-none absolute z-[3] rounded-lg px-2.5 py-1.5 sm:rounded-xl sm:px-4 sm:py-2.5 ${pos}`}
       style={{ x, y }}
       initial={{ opacity: 0, filter: 'blur(6px)' }}
       animate={{ opacity: 1, filter: 'blur(0px)' }}
       transition={{ duration: 0.9, delay: 1.2 + index * 0.18, ease: EASE }}
     >
       <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 5 + index, repeat: Infinity, ease: 'easeInOut' }}>
-        <p className="text-sm font-semibold text-bone">{text}</p>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-mist">{sub}</p>
+        <p className="text-[11px] font-semibold text-bone sm:text-sm">{text}</p>
+        <p className="text-[9px] uppercase tracking-[0.16em] text-mist sm:text-[10px] sm:tracking-[0.2em]">{sub}</p>
       </motion.div>
     </motion.div>
   );

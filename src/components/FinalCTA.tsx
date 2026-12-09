@@ -4,6 +4,7 @@ import { profile } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
 import { SeriesMark } from './Poster';
+import WhatsAppIcon from './WhatsAppIcon';
 
 export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
   const ref = useRef<HTMLElement>(null);
@@ -70,12 +71,12 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
                 target="_blank"
                 rel="noreferrer"
                 data-cursor={c.cursor}
-                className={`flex min-h-12 items-center gap-2 rounded-full px-7 text-sm font-bold tracking-[0.12em] transition ${
-                  c.primary ? 'bg-crimson text-white shadow-[0_0_50px_rgba(229,19,43,0.5)] hover:bg-crimson-2' : 'border border-white/25 text-bone hover:border-bone hover:bg-white/10'
+                className={`flex min-h-12 items-center gap-2 rounded-md px-7 text-sm font-bold transition ${
+                  c.primary ? 'bg-bone text-ink hover:bg-white' : 'border border-white/25 bg-black/30 text-bone backdrop-blur hover:border-bone'
                 }`}
               >
-                {c.primary && <span>▶</span>}
-                {c.label.toUpperCase()}
+                {c.primary && <WhatsAppIcon className="h-5 w-5 shrink-0" />}
+                {c.label}
                 {!c.primary && <span className="text-mist">↗</span>}
               </a>
             </Magnetic>
