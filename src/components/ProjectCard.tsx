@@ -36,11 +36,7 @@ export default function ProjectCard({
             }
           }}
           aria-label={`Play ${project.title}`}
-          className={
-            isGrid
-              ? 'focus-ring relative flex aspect-[3/4] flex-col overflow-hidden rounded-2xl border border-dashed border-white/15 bg-white/[0.02] transition duration-500 group-hover:border-bone/40 group-hover:bg-white/[0.04] group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] sm:aspect-[4/5]'
-              : 'focus-ring relative aspect-[4/5] overflow-hidden rounded-2xl border border-dashed border-white/15 ring-1 ring-white/5 transition duration-500 group-hover:border-bone/40 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] sm:aspect-[16/12] lg:aspect-auto lg:h-[66vh]'
-          }
+          className="focus-ring relative aspect-[4/5] overflow-hidden rounded-2xl border border-dashed border-white/15 ring-1 ring-white/5 transition duration-500 group-hover:border-bone/40 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] sm:aspect-[16/12] lg:aspect-auto lg:h-[66vh]"
         >
           <motion.div layoutId={`art-${project.id}`} className="absolute inset-0 overflow-hidden rounded-2xl">
             <div className="absolute inset-0 transition-transform duration-[1.4s] ease-[var(--ease-cine)] group-hover:scale-[1.07]">
